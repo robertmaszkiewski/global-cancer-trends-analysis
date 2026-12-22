@@ -22,6 +22,8 @@ A reproducible, high-granularity cancer epidemiology project with a standalone b
 > | Rows silently discarded | Unmapped causes became `None` and vanished | Every dropped row counted and reported; `validate.py` **fails the build** on any completeness or ground-truth failure |
 >
 > Live case study built on the corrected data: <https://rmportfolio.co.uk/case-studies/cancer.html>
+>
+> Kaggle notebook (UK and Poland, runs from the raw WHO files): <https://www.kaggle.com/code/robertmaszkiewski/cancer-the-number-went-up-did-the-danger>, copy in [`notebooks/cancer_mortality_uk_poland.ipynb`](notebooks/cancer_mortality_uk_poland.ipynb)
 
 ## What can be explored
 

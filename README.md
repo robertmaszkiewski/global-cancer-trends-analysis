@@ -13,13 +13,20 @@ A reproducible, high-granularity cancer epidemiology project with a standalone b
 >
 > | Problem in the original build | Cause | Fix |
 > |---|---|---|
-> | 1980–1998 missing entirely | All four countries report ICD-9 under WHO list **`09B`**; the code mapped `09A` | ICD-9 era recovered — verified against published counts (PL lung 1990 = 14,539; US = 91,089) |
+> | 1980–1998 missing entirely | All four countries report ICD-9 under WHO list **`09B`**; the code mapped `09A` | ICD-9 era recovered — checked against reference counts (lung cancer deaths of men in 1990: Poland 14,539, USA 91,089) |
 > | Wrong WHO country codes | — | POL **4230**, GBR **4308**, ESP **4280**, USA **2450** |
-> | No rates for the USA after 2007 | WHO publishes no US populations past 2007 — a **source limit, not a bug** | Denominators from **UN World Population Prospects 2024** (seam at 2007 measured: 0.09%) |
+> | No rates for the USA after 2007 | WHO publishes no US populations past 2007 — a **source limit, not a bug** | Denominators from **UN World Population Prospects 2024**, for every country and every year, so there is no seam |
 > | Every long trend was a crude rate | Crude rates track population ageing, not risk | **Age-standardised rates** (WHO World Standard) across the full series |
 > | Empty "both sexes" series | Grouping key included `icd_codes`, which differs by sex | `both` computed explicitly; sex-specific cancers use the sex-specific denominator (IARC convention) |
-> | Cancer definitions drifted across ICD revisions | e.g. ICD-8 "melanoma" (`A053`) actually covers **all** skin cancer | Sites defined from the WHO documentation; **18 of 20 verified continuous** across revisions, the other two rendered with a visible break |
+> | Cancer definitions drifted across ICD revisions | e.g. ICD-8 "melanoma" (`A053`) actually covers **all** skin cancer | Sites defined from the WHO documentation; 19 of the 20 can be tested at a change of revision (liver exists only in ICD-10): **17 are continuous**, the other two are drawn with a visible break |
 > | Rows silently discarded | Unmapped causes became `None` and vanished | Every dropped row counted and reported; `validate.py` **fails the build** on any completeness or ground-truth failure |
+>
+> **Full recount, 25 December 2026.** Separately written code recomputed 40,308 published values from the raw WHO, UN and IARC files. Three differed: HPV vaccination rates that WHO has revised since. What a reader should know:
+>
+> - **Poland has two population figures.** UN data (38.8 million in 2023) include a net immigration of 968,000 in 2022; Poland reports 36.7 million to WHO. For 20 cancers, 1999–2023, the crude rate rises 27.0% on the first and 35.5% on the second; the age-standardised rate falls 20.0% or 17.1%.
+> - **2021 is a step in the Polish data.** The rate for all 20 cancers together drops 8.7% in one year, the year with 90,126 recorded COVID deaths. To 2019 the fall since 1999 is 11.3%.
+> - **Detailed ICD-8 codes are not used yet.** For six cancers drawn here from ICD-9 on (bowel, pancreas, bladder, ovary, testis, brain) the WHO file has codes 153, 157, 188, 183, 186 and 191: complete for the UK and Spain from 1968, partial for the USA, two years for Poland.
+> - **WHO already has 2024** for the UK, Poland and Spain. The series here stop at 2023, the last year of the UN population estimates.
 >
 > Live case study built on the corrected data: <https://rmportfolio.co.uk/case-studies/cancer.html>
 >
@@ -46,7 +53,7 @@ Every chart includes a source/version badge, evidence status, an interpretation 
 | Current burden | IARC GLOBOCAN 2024 | World + 4 countries | 2024 | incidence, mortality, risk × cancer × age × sex | 40,800 |
 | Projection | IARC Cancer Tomorrow | World + 4 countries | 2024–2050 | incidence/mortality × cancer × sex | 7,350 |
 
-\* Latest year differs by reporting country. The interface shows only source-available years.
+\* Latest year differs by reporting country. The interface shows only source-available years. This table describes the original build: its mortality file has no data for 1980–1998 and the live site does not use it.
 
 The source registry also documents adapters for GBD 2023, WHO Global Health Estimates, KRN, UK cancer releases, ECIS/REDECAN and SEER. Data that require a manual licence/export are **not** presented as acquired observations.
 

@@ -116,17 +116,19 @@ for iso in CTRY.values():
         out["asr"][iso] = {"years": [int(v) for v in s.year],
                            "v": [round(float(v), 2) for v in s.asr]}
     ys = y[y.iso == iso].sort_values("year").set_index("year").rate
+    if len(ys):                                          # srednia z trzech sasiednich lat, nigdy przez luke
+        ys = ys.reindex(range(ys.index.min(), ys.index.max() + 1))
     ys = ys.rolling(3, center=True).mean().dropna()      # male liczby -> wygladzamy
     if len(ys):
         out["young"][iso] = {"years": [int(v) for v in ys.index],
-                             "v": [round(float(v), 3) for v in ys.values]}
+                             # 6 miejsc: z tych wartosci finalize_hpv.py liczy zmiane w %
+                             "v": [round(float(v), 6) for v in ys.values]}
 
-# pokrycie szczepieniami HPV (WHO GHO)
+# pokrycie szczepieniami HPV (WHO/UNICEF, dziewczeta, ostatnia dawka; strona pokazuje lata do 2024)
 cov = {}
-for f in ["hpv_cov.json", "hpv_cov2.json"]:
-    for r in json.load(open(RAW / f))["value"]:
-        if r.get("NumericValue") is not None:
-            cov.setdefault(r["SpatialDim"], {})[int(r["TimeDim"])] = round(float(r["NumericValue"]), 1)
+for r in json.load(open(RAW / "hpv_cov.json"))["value"]:
+    if r["ANTIGEN"] == "PRHPVC_F" and r["COVERAGE"] is not None and r["YEAR"] <= 2024:
+        cov.setdefault(r["CODE"], {})[int(r["YEAR"])] = round(float(r["COVERAGE"]), 1)
 for iso, v in cov.items():
     if iso in CTRY.values():
         out["coverage"][iso] = {"years": sorted(v), "pct": [v[k] for k in sorted(v)]}

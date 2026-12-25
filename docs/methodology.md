@@ -1,5 +1,7 @@
 # Methodology
 
+> **This page describes the original `src/` build.** Its mortality file has no data for 1980–1998 and no long age-standardised series. The live site does not use it: it uses `pipeline/`, which covers those years and standardises by age.
+
 ## Analytical layers
 
 The explorer keeps three evidence layers separate:

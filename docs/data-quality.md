@@ -1,5 +1,7 @@
 # Data quality report
 
+> **This page describes the original `src/` build.** Its mortality file has no data for 1980-1998 and no long age-standardised series. The live site does not use it: it uses `pipeline/`, which covers those years and standardises by age.
+
 Validated canonical records: **386,916**
 Validation issue types at error severity: **0**
 

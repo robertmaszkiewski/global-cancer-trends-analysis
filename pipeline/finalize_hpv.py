@@ -13,9 +13,10 @@ wide = json.load(open(WEB / "cervix-wide.json"))
 oro = json.load(open(WEB / "orophar.json"))
 hpv = json.load(open(WEB / "cancer-hpv.json"))
 
-# Rok wprowadzenia krajowego programu — WHO xMart MT_HPV (oficjalny formularz sprawozdawczy)
-START = {"USA": 2006, "AUS": 2007, "DNK": 2007, "ESP": 2007, "GBR": 2008, "PRT": 2008,
-         "NOR": 2009, "SWE": 2010, "NLD": 2010, "FIN": 2013, "POL": 2023}
+# Rok wprowadzenia krajowego programu — zrodla krajowe.
+# WHO (xMart MT_HPV) podaje inne lata dla czterech: DNK 2007, ESP 2007, SWE 2010, NLD 2010.
+START = {"USA": 2006, "AUS": 2007, "DNK": 2009, "ESP": 2008, "GBR": 2008, "PRT": 2008,
+         "NOR": 2009, "SWE": 2012, "NLD": 2009, "FIN": 2013, "POL": 2023}
 
 # --- scatter: lata dzialania programu do 2022 + pokrycie vs zmiana umieralnosci 20-34 ---
 pts = []
@@ -80,7 +81,7 @@ print(f"  srednia tej czworki ({avg:.2f}): ~{int(would):,} zgonow -> "
       f"**{int(pol.deaths - would):,} zgonow rocznie roznicy**")
 print()
 print("  UWAGA: szczepienia nie tlumacza z tego NICZEGO. Polskie zaszczepione")
-print("  roczniki maja dzis 12-14 lat. Ta luka to badania przesiewowe i leczenie.")
+print("  roczniki maja dzis 15-16 lat. Ta luka to badania przesiewowe i leczenie.")
 
 hpv["wide"] = wide
 hpv["oro"] = oro
